@@ -1,0 +1,195 @@
+{
+  "groups": [
+    {
+      "name": "upload",
+      "type": "com.zhipin.config.UploadProperties",
+      "description": "文件上传配置"
+    },
+    {
+      "name": "ai",
+      "type": "com.zhipin.config.AiProperties",
+      "description": "AI 配置（DeepSeek + Agent）"
+    },
+    {
+      "name": "ai.deepseek",
+      "type": "com.zhipin.config.AiProperties$Deepseek",
+      "description": "DeepSeek API 配置",
+      "sourceType": "com.zhipin.config.AiProperties"
+    },
+    {
+      "name": "ai.agent",
+      "type": "com.zhipin.config.AiProperties$Agent",
+      "description": "AI Agent 服务配置",
+      "sourceType": "com.zhipin.config.AiProperties"
+    },
+    {
+      "name": "jwt",
+      "type": "com.zhipin.config.JwtProperties",
+      "description": "JWT 配置"
+    },
+    {
+      "name": "sms",
+      "type": "com.zhipin.config.SmsProperties",
+      "description": "短信服务配置（阿里云号码认证服务）"
+    },
+    {
+      "name": "captcha",
+      "type": "com.zhipin.config.CaptchaProperties",
+      "description": "阿里云验证码 2.0 配置（滑块/拼图验证）"
+    }
+  ],
+  "properties": [
+    {
+      "name": "upload.path",
+      "type": "java.lang.String",
+      "description": "文件存储根目录路径",
+      "defaultValue": "./uploads"
+    },
+    {
+      "name": "upload.url-prefix",
+      "type": "java.lang.String",
+      "description": "静态资源访问 URL 前缀",
+      "defaultValue": "/uploads"
+    },
+    {
+      "name": "ai.deepseek.api-key",
+      "type": "java.lang.String",
+      "description": "DeepSeek API 密钥",
+      "sourceType": "com.zhipin.config.AiProperties$Deepseek"
+    },
+    {
+      "name": "ai.deepseek.base-url",
+      "type": "java.lang.String",
+      "description": "DeepSeek API 请求地址",
+      "sourceType": "com.zhipin.config.AiProperties$Deepseek"
+    },
+    {
+      "name": "ai.deepseek.model",
+      "type": "java.lang.String",
+      "description": "DeepSeek 模型名称",
+      "sourceType": "com.zhipin.config.AiProperties$Deepseek"
+    },
+    {
+      "name": "ai.agent.url",
+      "type": "java.lang.String",
+      "description": "AI Agent 服务 URL",
+      "defaultValue": "http://localhost:5000",
+      "sourceType": "com.zhipin.config.AiProperties$Agent"
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "JWT 签名密钥（生产环境请通过环境变量 JWT_SECRET 配置）",
+      "sourceType": "com.zhipin.config.JwtProperties"
+    },
+    {
+      "name": "jwt.expiration",
+      "type": "java.lang.Long",
+      "description": "JWT 过期时间（毫秒）",
+      "defaultValue": 86400000,
+      "sourceType": "com.zhipin.config.JwtProperties"
+    },
+    {
+      "name": "sms.provider",
+      "type": "java.lang.String",
+      "description": "短信服务提供商：memory（内存，开发用）/ aliyun（阿里云短信，真实发送）",
+      "defaultValue": "memory",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.sign-name",
+      "type": "java.lang.String",
+      "description": "短信签名（需在阿里云号码认证服务后台审核通过）",
+      "defaultValue": "智聘",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.template-code",
+      "type": "java.lang.String",
+      "description": "短信模板 CODE（需在阿里云号码认证服务后台审核通过）",
+      "defaultValue": "100001",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.reset-template-code",
+      "type": "java.lang.String",
+      "description": "重置密码专用模板 CODE",
+      "defaultValue": "100003",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.access-key-id",
+      "type": "java.lang.String",
+      "description": "RAM 子账号 AccessKey ID",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.access-key-secret",
+      "type": "java.lang.String",
+      "description": "RAM 子账号 AccessKey Secret",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.endpoint",
+      "type": "java.lang.String",
+      "description": "号码认证服务 API Endpoint（固定：dypnsapi.aliyuncs.com）",
+      "defaultValue": "dypnsapi.aliyuncs.com",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.region",
+      "type": "java.lang.String",
+      "description": "区域 ID",
+      "defaultValue": "cn-hangzhou",
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "sms.expire-minutes",
+      "type": "java.lang.Long",
+      "description": "验证码有效分钟数",
+      "defaultValue": 5,
+      "sourceType": "com.zhipin.config.SmsProperties"
+    },
+    {
+      "name": "captcha.access-key-id",
+      "type": "java.lang.String",
+      "description": "RAM 子账号 AccessKey ID",
+      "sourceType": "com.zhipin.config.CaptchaProperties"
+    },
+    {
+      "name": "captcha.access-key-secret",
+      "type": "java.lang.String",
+      "description": "RAM 子账号 AccessKey Secret",
+      "sourceType": "com.zhipin.config.CaptchaProperties"
+    },
+    {
+      "name": "captcha.endpoint",
+      "type": "java.lang.String",
+      "description": "验证码 API Endpoint",
+      "defaultValue": "captcha.cn-shanghai.aliyuncs.com",
+      "sourceType": "com.zhipin.config.CaptchaProperties"
+    },
+    {
+      "name": "captcha.scene-id",
+      "type": "java.lang.String",
+      "description": "场景 ID（在阿里云控制台 -> 验证码 2.0 -> 配置管理 中获取）",
+      "defaultValue": "",
+      "sourceType": "com.zhipin.config.CaptchaProperties"
+    }
+  ],
+  "hints": [
+    {
+      "name": "sms.provider",
+      "values": [
+        {
+          "value": "memory",
+          "description": "内存模式，开发用，验证码打印到控制台"
+        },
+        {
+          "value": "aliyun",
+          "description": "阿里云短信，真实发送短信"
+        }
+      ]
+    }
+  ]
+}

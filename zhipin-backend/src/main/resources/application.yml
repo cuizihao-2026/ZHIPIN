@@ -1,0 +1,68 @@
+server:
+  port: 8030
+
+spring:
+  application:
+    name: zhipin-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/zhipin?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+upload:
+  path: ./uploads
+  url-prefix: /uploads
+
+# ========== AI 配置（DeepSeek）==========
+ai:
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:}
+    base-url: https://api.deepseek.com
+    model: deepseek-v4-flash
+  agent:
+    url: http://localhost:5000
+
+mybatis:
+  type-aliases-package: com.zhipin.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+# ========== PageHelper 分页配置 ==========
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# ========== JWT 配置 ==========
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: 86400000
+
+# ========== 短信服务配置（阿里云号码认证服务 dypnsapi20170525）==========
+# sms.provider: memory（开发用，验证码打印到控制台）/ aliyun（真实发送短信）
+sms:
+  provider: aliyun
+  sign-name: 速通互联验证码
+  template-code: 100001
+  reset-template-code: 100003
+  region: ap-southeast-1
+  endpoint: dypnsapi.aliyuncs.com
+  access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+  access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+  expire-minutes: 5
+
+# ========== 阿里云验证码 2.0 配置（滑块/拼图验证）==========
+captcha:
+  access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+  access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+  endpoint: captcha.cn-shanghai.aliyuncs.com
+  scene-id: 1p5nzf7f
+
